@@ -1781,8 +1781,8 @@ func checkChannelData(buf []byte) ([]byte, error) {
 	}
 
 	// check length
-	length := binary.BigEndian.Uint16(buf[2:])
-	if 4 + binary.BigEndian.Uint16(buf[2:]) > uint16(len(buf)) {
+	length := int(binary.BigEndian.Uint16(buf[2:]))
+	if 4 + length > len(buf) {
 		return nil, fmt.Errorf("channelData length is too large")
 	}
 

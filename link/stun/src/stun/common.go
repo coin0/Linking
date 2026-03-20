@@ -542,7 +542,14 @@ func decodeTCP(req []byte) ([]byte, []byte, error) {
 	return nil, []byte{}, fmt.Errorf("bad message type")
 }
 
-func process(req []byte, addr *address, conn net.Conn) []byte {
+func process(req []byte, addr *address, conn net.Conn) (resp []byte) {
+
+	defer func() {
+		if r := recover(); r != nil {
+			Error("[%s] panic in process: %v", keygen(addr), r)
+			resp = nil
+		}
+	}()
 
 	if len(req) == 0 {
 		return nil
